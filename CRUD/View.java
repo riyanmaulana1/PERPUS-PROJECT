@@ -1,5 +1,8 @@
+package CRUD;
 import java.util.Scanner;
+
 import Utils.Utils;
+import DAO.UserDAO;
 
 public class View {
     static Scanner Input = new Scanner(System.in);
@@ -15,16 +18,25 @@ public class View {
     } 
     
     public static void newuser(){
+        String emailPatern = "[a-zA-Z0-9]+[@]+[a-zA-Z0-9]+[.]+[a-zA-Z0-9]+$";
+        String emailInput;
+        
         Utils.cls();
         System.out.println("===New user===");
         System.out.println("Username :");
         String usernameInput = Input.next();
-        System.out.println("Email :");
-        String emailInput = Input.next();
+        do{
+            System.out.println("Email :");
+            emailInput = Input.next();
+            if(!emailInput.matches(emailPatern)){
+                System.out.println("Format email salah!");
+                continue;
+            }break;
+        }while(true);
         System.out.println("password :");
         String passwordInput = Input.next();
-        System.out.println("===Peran Akun===\n1. Admin \n2.normal User\nOpsi :");
-        int roleInput = Input.nextInt();
-
+        User userBaru = new User(usernameInput, emailInput, passwordInput, 1);
+        UserDAO.create(userBaru);
     }
 }
+
